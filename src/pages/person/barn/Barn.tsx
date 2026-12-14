@@ -52,7 +52,7 @@ export const NyttBarn = ({
 
     return (
         <Collapse isOpened={isOpen}>
-            <div className={'bg-white p-4 space-y-2'}>
+            <div className={'bg-ax-bg-raised p-4 space-y-2'}>
                 <TextField
                     value={barn.fnr}
                     label="Ident"

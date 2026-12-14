@@ -47,7 +47,7 @@ export const NyBostotteSak = ({ isOpen, callback }: { isOpen: boolean; callback:
     const { HOVEDPERSON, BIPERSON } = SakerDtoRolle;
     return (
         <Collapse isOpened={isOpen}>
-            <div className={'bg-white p-4'}>
+            <div className={'bg-ax-bg-raised p-4'}>
                 <Fieldset legend="Legg til sak fra Husbanken">
                     <HStack gap={'space-16'}>
                         <TextField
