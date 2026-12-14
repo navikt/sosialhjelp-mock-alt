@@ -31,7 +31,7 @@ const InputWrapper = styled.div`
 
     column-gap: 1rem;
 
-    .navds-form-field {
+    .aksel-form-field {
         flex: 1;
     }
 `;

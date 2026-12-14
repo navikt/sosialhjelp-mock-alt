@@ -2,7 +2,7 @@ import * as React from 'react';
 import styled from 'styled-components';
 import { Button } from '@navikt/ds-react';
 
-export const StyledKnapp = styled(Button)`
+const StyledKnapp = styled(Button)`
     float: right;
     svg {
         width: 1.3rem;
