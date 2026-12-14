@@ -27,14 +27,14 @@ if (query.get('redirect_uri') || query.get('goto')) {
 root.render(
     <React.StrictMode>
         <QueryClientProvider client={queryClient}>
-            <div className={'bg-white dark:bg-gray-800 dark:text-bg-subtle min-h-[100dvh]'}>
+            <div className={'bg-white dark:bg-ax-neutral-900 dark:text-ax-bg-neutral-soft min-h-[100dvh]'}>
                 <BrowserRouter basename="sosialhjelp/mock-alt">
-                    <header className={'bg-blue-50 dark:bg-blue-800'}>
+                    <header className={'bg-ax-accent-100 dark:bg-ax-accent-900'}>
                         <div className={'w-full max-w-5xl mx-auto p-8 '}>
                             <Heading level={'1'} size={'xlarge'} spacing>
                                 Sosialhjelp mock
                             </Heading>
-                            <nav className={'flex gap-4 underline font-bold text-xl'}>
+                            <nav className={'flex gap-4 underline font-ax-bold text-xl'}>
                                 <Link to={'/'}>Brukere</Link>
                                 <Link to={'/soknader'}>Søknader</Link>
                                 <Link to={`/person`}>Opprett bruker</Link>

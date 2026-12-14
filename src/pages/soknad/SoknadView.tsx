@@ -80,7 +80,7 @@ export const SoknadView = () => {
                         Last ned
                     </Button>
                 </div>
-                <div className={'bg-gray-50 p-4'}>
+                <div className={'bg-ax-neutral-100 p-4'}>
                     <ReactJson src={soknadJson} />
                 </div>
             </section>
@@ -93,7 +93,7 @@ export const SoknadView = () => {
                         Last ned
                     </Button>
                 </div>
-                <div className={'bg-gray-50 p-4'}>
+                <div className={'bg-ax-neutral-100 p-4'}>
                     <ReactJson src={vedleggJson} />
                 </div>
             </section>

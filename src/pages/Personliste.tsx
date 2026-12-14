@@ -12,7 +12,7 @@ export const Personliste = ({ personliste }: { personliste: Personalia[] }) => {
 
     if (!personliste.length) return <BodyLong spacing>Fant ingen eksisterende testbrukere</BodyLong>;
     return (
-        <Table zebraStripes className={'dark:text-gray-800 dark:bg-gray-400'}>
+        <Table zebraStripes className={'dark:text-ax-neutral-900 dark:bg-ax-neutral-500'}>
             <Table.Header>
                 <Table.Row>
                     <Table.HeaderCell>Navn</Table.HeaderCell>
