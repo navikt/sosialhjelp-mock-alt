@@ -49,7 +49,7 @@ export const NyBostotteSak = ({ isOpen, callback }: { isOpen: boolean; callback:
         <Collapse isOpened={isOpen}>
             <div className={'bg-white p-4'}>
                 <Fieldset legend="Legg til sak fra Husbanken">
-                    <HStack gap={'4'}>
+                    <HStack gap={'space-16'}>
                         <TextField
                             label="År"
                             value={ar}
