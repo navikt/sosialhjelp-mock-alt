@@ -10,6 +10,7 @@ import hash from 'object-hash';
 import { useMemo } from 'react';
 import { format, parseJSON } from 'date-fns';
 import { nb } from 'date-fns/locale';
+import { useSystemTheme } from '../../styling/useSystemTheme';
 
 const downloadJson = (data: object, label: string, soknadId: string) => {
     const blob = new Blob([JSON.stringify(data)], { type: 'application/json' });
@@ -28,6 +29,7 @@ export const SoknadView = () => {
     if (!soknadId) throw new Error('Mangler søknad-ID i URL');
     const { data: soknadJson } = useGetSoknadJsonV2(soknadId);
     const { data: vedleggJson } = useGetVedleggJsonV2(soknadId);
+    const jsonTheme = useSystemTheme() === 'dark' ? 'tomorrow' : 'rjv-default';
     const soknadJsonString = useMemo(
         () => hash({ ...soknadJson, innsendingstidspunkt: undefined }, { encoding: 'hex' }),
         [soknadJson]
@@ -80,8 +82,8 @@ export const SoknadView = () => {
                         Last ned
                     </Button>
                 </div>
-                <div className={'bg-gray-50 p-4'}>
-                    <ReactJson src={soknadJson} />
+                <div className={'bg-ax-neutral-100 p-4'}>
+                    <ReactJson src={soknadJson} theme={jsonTheme} style={{ backgroundColor: 'transparent' }} />
                 </div>
             </section>
             <section>
@@ -93,8 +95,8 @@ export const SoknadView = () => {
                         Last ned
                     </Button>
                 </div>
-                <div className={'bg-gray-50 p-4'}>
-                    <ReactJson src={vedleggJson} />
+                <div className={'bg-ax-neutral-100 p-4'}>
+                    <ReactJson src={vedleggJson} theme={jsonTheme} style={{ backgroundColor: 'transparent' }} />
                 </div>
             </section>
         </article>

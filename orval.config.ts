@@ -8,6 +8,7 @@ export default defineConfig({
             target: 'src/generated/mock-alt-api-axios.ts',
             schemas: 'src/generated/model',
             client: 'react-query',
+            httpClient: 'axios',
             override: {
                 mutator: {
                     path: './src/lib/orval/mock-alt-api-axios.ts',

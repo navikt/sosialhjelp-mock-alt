@@ -34,13 +34,10 @@ type ClickEvent = React.MouseEvent<HTMLAnchorElement, MouseEvent> | React.MouseE
 
 const GruppeStyle = styled.div`
     padding: 1rem;
-    background-color: #f3f3f3;
+    background-color: var(--ax-bg-neutral-soft);
     margin-bottom: 2rem;
     label {
         margin-top: 1rem;
-    }
-    @media (prefers-color-scheme: dark) {
-        background-color: #2d2d2d;
     }
 `;
 

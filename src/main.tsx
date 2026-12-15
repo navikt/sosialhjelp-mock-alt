@@ -12,6 +12,7 @@ import { Oversikt } from './pages/Oversikt';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { logWarning } from './generated/frontend-logg-controller/frontend-logg-controller';
 import { SoknadView } from './pages/soknad/SoknadView';
+import { ThemedApp } from './styling/ThemedApp';
 
 const container = document.getElementById('root');
 const root = createRoot(container!);
@@ -27,14 +28,14 @@ if (query.get('redirect_uri') || query.get('goto')) {
 root.render(
     <React.StrictMode>
         <QueryClientProvider client={queryClient}>
-            <div className={'bg-white dark:bg-gray-800 dark:text-bg-subtle min-h-[100dvh]'}>
+            <ThemedApp>
                 <BrowserRouter basename="sosialhjelp/mock-alt">
-                    <header className={'bg-blue-50 dark:bg-blue-800'}>
+                    <header className={'bg-ax-bg-accent-soft'}>
                         <div className={'w-full max-w-5xl mx-auto p-8 '}>
                             <Heading level={'1'} size={'xlarge'} spacing>
                                 Sosialhjelp mock
                             </Heading>
-                            <nav className={'flex gap-4 underline font-bold text-xl'}>
+                            <nav className={'flex gap-4 underline font-ax-bold text-xl'}>
                                 <Link to={'/'}>Brukere</Link>
                                 <Link to={'/soknader'}>Søknader</Link>
                                 <Link to={`/person`}>Opprett bruker</Link>
@@ -56,7 +57,7 @@ root.render(
                         </Routes>
                     </main>
                 </BrowserRouter>
-            </div>
+            </ThemedApp>
         </QueryClientProvider>
     </React.StrictMode>
 );

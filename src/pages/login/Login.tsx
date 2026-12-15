@@ -104,15 +104,12 @@ export const Login = () => {
                 <Button variant="primary" onClick={() => handleOnClick()}>
                     Logg inn
                 </Button>
-                <Link to={'/person' + addParams(params)}>
-                    <Button variant={'secondary'}>Opprett bruker</Button>
-                </Link>
-                <Link
-                    className="navds-button navds-button--secondary navds-button--medium"
-                    to={'/' + addParams(params)}
-                >
+                <Button as={Link} variant="secondary" to={'/person' + addParams(params)}>
+                    Opprett bruker
+                </Button>
+                <Button as={Link} variant="secondary" to={'/' + addParams(params)}>
                     Gå til oversikten
-                </Link>
+                </Button>
             </Knappegruppe>
         </div>
     );

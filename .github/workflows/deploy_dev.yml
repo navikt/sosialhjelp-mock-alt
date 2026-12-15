@@ -35,8 +35,6 @@ jobs:
         run: pnpm run orval
       - name: Build application
         run: pnpm run build
-      - name: Set up QEMU
-        uses: docker/setup-qemu-action@v3
       - name: Set up Docker Buildx
         uses: docker/setup-buildx-action@v3
       - name: Build and push docker image to GAR
@@ -46,8 +44,6 @@ jobs:
           team: teamdigisos
           tag: latest
           platforms: linux/amd64,linux/arm64/v8
-          build_secrets: |
-            NODE_AUTH_TOKEN=${{ secrets.READER_TOKEN }}
       - name: Deploy til dev
         uses: nais/deploy/actions/deploy@v2
         env:

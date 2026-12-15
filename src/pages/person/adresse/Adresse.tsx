@@ -31,7 +31,7 @@ const Adresse = ({
                 value={adressenavn}
                 onChange={(e) => dispatch({ type: 'adressenavn', value: e.target.value })}
             />
-            <div className={'flex gap-2 [&_.navds-form-field]:flex-1'}>
+            <div className={'flex gap-2 [&_.aksel-form-field]:flex-1'}>
                 <TextField
                     label="Husnummer"
                     disabled={lockedMode}

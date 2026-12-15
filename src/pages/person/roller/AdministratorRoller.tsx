@@ -97,7 +97,7 @@ export const VisAdministratorRoller = ({
 
 const StyledList = styled.ul`
     margin-top: 0;
-    padding-inline-start: var(--navds-spacing-4);
+    padding-inline-start: var(--ax-space-16);
 `;
 
 const ButtonGroup = styled.div`

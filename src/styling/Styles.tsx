@@ -35,11 +35,11 @@ export const Knappegruppe = styled.div`
 
 export const StyledFieldset = styled(Fieldset)`
     legend {
-        // same as .navds-ingress
-        font-size: var(--navds-font-size-xlarge);
-        font-weight: var(--navds-font-weight-regular);
+        // same as BodyLong size="large"
+        font-size: var(--ax-font-size-xlarge);
+        font-weight: var(--ax-font-weight-regular);
         letter-spacing: -0.001em;
-        line-height: var(--navds-font-line-height-xlarge);
+        line-height: var(--ax-font-line-height-xlarge);
         margin: 0;
     }
 
