@@ -22,19 +22,10 @@ export const getFagsystemmockURL = () =>
         : 'https://digisos.ekstern.dev.nav.no/sosialhjelp/fagsystem-mock';
 
 export const getRedirectParams = (): string => {
-    const query = new URLSearchParams(window.location.search);
-
-    const expiry = query.get('expiry');
-    const cookieName = query.get('cookiename');
-    const redirect = query.get('redirect') || query.get('redirect_uri') || query.get('goto');
     const returnTo = getReturnTo();
-
     const newQuery = new URLSearchParams();
-    if (cookieName) newQuery.set('cookiename', cookieName);
-    if (redirect) newQuery.set('redirect', redirect);
-    if (expiry) newQuery.set('expiry', expiry);
     if (returnTo) newQuery.set('returnTo', returnTo);
-    return '&' + newQuery.toString();
+    return newQuery.toString();
 };
 
 export const getReturnTo = (): string | null => {
@@ -51,28 +42,7 @@ export const getReturnTo = (): string | null => {
     }
 };
 
-const REDIRECT_SEARCH_PARAM_KEYS = ['cookiename', 'expiry', 'redirect'] as const;
-
-export const getRedirectUrl = (personident: string) => {
-    const url = new URL(`${getMockAltApiURL()}/login/cookie`);
-    const query = new URLSearchParams(window.location.search);
-
-    url.searchParams.append('subject', personident);
-    url.searchParams.append('issuerId', 'selvbetjening');
-    url.searchParams.append('audience', 'someaudience');
-
-    REDIRECT_SEARCH_PARAM_KEYS.forEach((key) => {
-        const value = query.get(key);
-        if (value) url.searchParams.append(key, value);
-    });
-
-    return url;
-};
-
 export const addParams = (params: string | null = null, firstChar: string = '?'): string => {
-    const returnParams = params || getRedirectParams();
-    return returnParams.length > 0 ? firstChar + returnParams : '';
+    const returnParams = params ?? getRedirectParams();
+    return returnParams ? firstChar + returnParams : '';
 };
-
-export const isLoginSession = (params: string | null = null) =>
-    (params || getRedirectParams()).indexOf('redirect=') > -1;

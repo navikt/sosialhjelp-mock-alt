@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
-import { addParams, getRedirectParams, getRedirectUrl, getReturnTo, isLoginSession } from '../../utils/restUtils';
+import { addParams, getRedirectParams, getReturnTo } from '../../utils/restUtils';
 import { Collapse } from 'react-collapse';
 import styled from 'styled-components';
 import { Adressebeskyttelse } from './personalia/adressebeskyttelse';
@@ -114,9 +114,6 @@ export const PersonMockData = () => {
 
             if (returnTo) {
                 navigate('/login' + addParams(params));
-            } else if (isLoginSession(params)) {
-                // eslint-disable-next-line react-hooks/immutability
-                window.location.href = getRedirectUrl(personalia.fnr).href;
             } else {
                 navigate('/' + addParams(params));
             }
@@ -373,7 +370,7 @@ export const PersonMockData = () => {
                 {!lockedMode && (
                     <Button variant="primary" onClick={onCreateUser}>
                         {editMode ? 'Lagre endringer' : 'Opprett bruker'}
-                        {returnTo ? ' og gå tilbake til innlogging' : isLoginSession(params) && ' og logg inn'}
+                        {returnTo && ' og gå tilbake til innlogging'}
                     </Button>
                 )}
                 <Button
