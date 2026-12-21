@@ -2,12 +2,13 @@ import { Alert, Button, Heading } from '@navikt/ds-react';
 import React, { useEffect, useState } from 'react';
 import {
     addParams,
+    erLocalhost,
     getInnsynURL,
     getRedirectParams,
-    getRedirectUrl,
     getReturnTo,
     getSoknadURL,
 } from '../../utils/restUtils';
+import { savePendingLogin, submitMockOAuthLogin, takePendingLogin } from '../../utils/mockOAuthLogin';
 import { Link } from 'react-router-dom';
 import { Knappegruppe, StyledSelect } from '../../styling/Styles';
 import { usePersonListe } from '../../generated/frontend-controller/frontend-controller';
@@ -18,20 +19,18 @@ export const Login = () => {
     // eslint-disable-next-line react-hooks/set-state-in-effect
     useEffect(() => setValgtFnr(personliste?.[0].fnr), [personliste]);
 
-    // Innsyn bruker fremdeles "redirect_uri", så vi konformerer tilbake til "redirect" her
-    useEffect(() => {
-        const query = new URLSearchParams(window.location.search);
-        const legacy_redirect = query.get('redirect_uri') || query.get('goto');
-        if (legacy_redirect) {
-            query.delete('redirect_uri');
-            query.delete('goto');
-            query.set('redirect', legacy_redirect);
-            window.location.search = query.toString();
-        }
-    }, []);
-
-    const [redirect, setRedirect] = useState(window.location.origin + '/sosialhjelp/mock-alt/login');
+    const [redirect, setRedirect] = useState(getSoknadURL);
+    const [storageError, setStorageError] = useState(false);
     const returnTo = getReturnTo();
+
+    useEffect(() => {
+        if (returnTo) {
+            const fnr = takePendingLogin();
+            if (fnr && (erLocalhost() || new URL(returnTo).origin === 'https://sosiauth2.ekstern.dev.nav.no')) {
+                submitMockOAuthLogin(returnTo, fnr);
+            }
+        }
+    }, [returnTo]);
 
     if (!valgtFnr || !personliste) return;
 
@@ -39,30 +38,15 @@ export const Login = () => {
 
     const handleOnClick = () => {
         if (returnTo) {
-            const form = document.createElement('form');
-            form.method = 'post';
-            form.action = returnTo;
-
-            const username = document.createElement('input');
-            username.type = 'hidden';
-            username.name = 'username';
-            username.value = valgtFnr;
-
-            const claims = document.createElement('input');
-            claims.type = 'hidden';
-            claims.name = 'claims';
-            claims.value = JSON.stringify({ pid: valgtFnr, acr: 'idporten-loa-high', client_id: 'default' });
-
-            form.append(username, claims);
-            document.body.appendChild(form);
-            form.submit();
+            submitMockOAuthLogin(returnTo, valgtFnr);
             return;
         }
 
-        const nextPage = getRedirectUrl(valgtFnr);
-        if (!window.location.search.includes('redirect')) nextPage.searchParams.set('redirect', redirect);
-
-        window.location.href = nextPage.href;
+        if (!savePendingLogin(valgtFnr)) {
+            setStorageError(true);
+            return;
+        }
+        window.location.href = redirect;
     };
 
     return (
@@ -76,6 +60,11 @@ export const Login = () => {
                 </Heading>
                 Alt som gjøres i mock-miljø er tilgjengelig for alle. Ikke legg inn noe sensitiv informasjon!
             </Alert>
+            {storageError && (
+                <Alert variant="error" role="alert">
+                    Nettleseren kunne ikke lagre brukervalget. Åpne tjenesten direkte og velg bruker ved innlogging.
+                </Alert>
+            )}
             <StyledSelect onChange={(event) => setValgtFnr(event.target.value)} label="Velg bruker" value={valgtFnr}>
                 {personliste.map(({ fnr, navn }) => (
                     <option key={fnr} value={fnr}>
@@ -83,15 +72,12 @@ export const Login = () => {
                     </option>
                 ))}
             </StyledSelect>
-            {!returnTo && !window.location.search.includes('redirect') && (
+            {!returnTo && (
                 <StyledSelect
                     onChange={(event) => setRedirect(event.target.value)}
                     label="Velg tjeneste"
                     value={redirect}
                 >
-                    <option key="ingen" value={window.location.origin + '/sosialhjelp/mock-alt/login'}>
-                        Bli her
-                    </option>
                     <option key="soknaden" value={getSoknadURL()}>
                         Søknaden
                     </option>
